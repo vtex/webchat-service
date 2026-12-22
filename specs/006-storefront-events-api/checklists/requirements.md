@@ -43,8 +43,8 @@
 ## Notes
 
 - All items passed on iteration 1.
-- Product Spec pinned to commit `f777eafc8ee72ba20f40e9538b6d49ec313b1515`, and the architecture doc (arch-v1, `contract-only`) to commit `89b84b08dd7f6cb0e36530b9848e96064a86409e`. Both are on `main` of `weni-ai/vtex-cx-experience-specs`, and `89b84b0` is the latest change to `specs/012-back-in-stock-launcher` there. The spec file is byte-identical at both commits. No `012-*` tag exists.
-- **Constitution II departure, recorded in Constitution Alignment**: II requires the Product Spec to be tagged before the engineering spec is created. The spec is pinned to immutable commits, with a re-pin obligation once `012-back-in-stock-launcher` and `012-back-in-stock-launcher/arch-v1` are tagged. A reviewer may hold the merge until then.
+- Product Spec pinned to tag `012-back-in-stock-launcher-v1` (commit `251cb6ae883b28833af0e4dfa65c49cc235a1eb9`), and the architecture doc (arch-v3, `contract-only`) to tag `012-back-in-stock-launcher/arch-v3` (commit `83c42aa1985f44409217ea7777a3a1ff0850334d`).
+- `offerFormat` is closed to `pill`. The current offer is not counted (FR-036, BD-010).
 - Data model: the feature persists nothing (no storage key, no schema); stated under Contracts and Rollback, so the section is omitted.
 - SC-002 is mapped as not owned by this repository (widget UI, `webchat-react` QA script).
 - Contract cross-checked against `webchat-react` PR #181 head `0db96459a4a7ad857ff8c6b83ca0ddcc03978850`: `src/types/storefrontEvents.ts`, `test/__mocks__/@weni/webchat-service.js`, `src/contexts/BackInStockMeasurementContext.tsx` and spec `017-back-in-stock-pill`. No mismatch with schema 1.0.0.

@@ -8,7 +8,7 @@ export const VISIT_MODES = [
   'without_shopping_assistant',
 ] as const;
 
-export const OFFER_FORMATS = ['bubble', 'pill'] as const;
+export const OFFER_FORMATS = ['pill'] as const;
 
 export type StorefrontEventName = (typeof STOREFRONT_EVENT_NAMES)[number];
 

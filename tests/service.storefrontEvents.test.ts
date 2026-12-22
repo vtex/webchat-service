@@ -67,7 +67,7 @@ describe('WeniWebchatService storefront events', () => {
       'back_in_stock_offer_shown',
       'back_in_stock_panel_opened',
     ].flatMap((name) =>
-      ['bubble', 'pill'].flatMap((offerFormat) =>
+      ['pill'].flatMap((offerFormat) =>
         ['with_shopping_assistant', 'without_shopping_assistant'].map(
           (visitMode) => ({ name, visitMode, offerFormat }),
         ),
@@ -127,16 +127,18 @@ describe('WeniWebchatService storefront events', () => {
         name: 'back_in_stock_offer_shown',
         attributes: {
           visitMode: 'with_shopping_assistant',
-          offerFormat: 'bubble',
+          offerFormat: 'pill',
         },
       };
 
       service.trackStorefrontEvent(input);
-      input.attributes.offerFormat = 'pill';
+      input.attributes.visitMode = 'without_shopping_assistant';
       await flush();
 
       const body = JSON.parse(fetchMock.mock.calls[0][1].body);
-      expect(body.events[0].attributes.offer_format).toBe('bubble');
+      expect(body.events[0].attributes.visit_mode).toBe(
+        'with_shopping_assistant',
+      );
     });
 
     it('gives each call its own event_id', async () => {
@@ -356,6 +358,17 @@ describe('WeniWebchatService storefront events', () => {
           },
         },
         'back_in_stock_panel_opened',
+      ],
+      [
+        'the current-offer format',
+        {
+          name: 'back_in_stock_offer_shown',
+          attributes: {
+            visitMode: 'with_shopping_assistant',
+            offerFormat: 'bubble',
+          },
+        },
+        'back_in_stock_offer_shown',
       ],
       [
         'an extra attributes.skuId',

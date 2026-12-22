@@ -456,7 +456,7 @@ service.on('storefrontEvent:error', ({ code, eventName, status, attempt }) => {}
 
 `subscribeBackInStock({ name, phone, skuId, seller, salesChannel, storeLocales, language, visitMode, offerFormat })` resolves `{ accepted }` or rejects `BackInStockError` (`VALIDATION`, `HTTP`, `TIMEOUT`, `NETWORK`). Empty seller and sales channel become `'1'`. The same SKU and phone already in flight share one request.
 
-`visitMode` (`'with_shopping_assistant'` | `'without_shopping_assistant'`) and `offerFormat` (`'bubble'` | `'pill'`) are optional measurement fields, sent as `visit_mode` and `offer_format`. A missing or invalid value is left out of the request and never makes the subscription fail.
+`visitMode` (`'with_shopping_assistant'` | `'without_shopping_assistant'`) and `offerFormat` (`'pill'`) are optional measurement fields, sent as `visit_mode` and `offer_format`. A missing or invalid value is left out of the request and never makes the subscription fail.
 
 ### Storefront events
 
@@ -467,7 +467,7 @@ service.trackStorefrontEvent({
   name: 'back_in_stock_offer_shown',            // or 'back_in_stock_panel_opened'
   attributes: {
     visitMode: 'without_shopping_assistant',    // or 'with_shopping_assistant'
-    offerFormat: 'pill',                        // or 'bubble'
+    offerFormat: 'pill',
   },
 })
 ```

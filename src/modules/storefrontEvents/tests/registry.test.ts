@@ -17,7 +17,7 @@ describe('parseTrackStorefrontEventInput', () => {
       name: 'back_in_stock_panel_opened',
       attributes: {
         visitMode: 'with_shopping_assistant',
-        offerFormat: 'bubble',
+        offerFormat: 'pill',
       },
     },
   ])('accepts the schema example %j as a fresh copy', (input) => {
@@ -65,6 +65,16 @@ describe('parseTrackStorefrontEventInput', () => {
       },
     ],
     [
+      'the current-offer format',
+      {
+        name: 'back_in_stock_offer_shown',
+        attributes: {
+          visitMode: 'with_shopping_assistant',
+          offerFormat: 'bubble',
+        },
+      },
+    ],
+    [
       'a missing offerFormat',
       {
         name: 'back_in_stock_offer_shown',
@@ -96,8 +106,8 @@ describe('measurement guards', () => {
   });
 
   it('accepts only the closed offer formats', () => {
-    expect(isOfferFormat('bubble')).toBe(true);
     expect(isOfferFormat('pill')).toBe(true);
+    expect(isOfferFormat('bubble')).toBe(false);
     expect(isOfferFormat('Pill')).toBe(false);
     expect(isOfferFormat(1)).toBe(false);
   });

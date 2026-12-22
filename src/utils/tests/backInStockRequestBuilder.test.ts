@@ -44,10 +44,7 @@ describe('buildBackInStockRequest measurement fields', () => {
       { visitMode: 'with_shopping_assistant', offerFormat: 'card' },
       { ...legacyBody, visit_mode: 'with_shopping_assistant' },
     ],
-    [
-      { visitMode: 'shopper@example.com', offerFormat: 'bubble' },
-      { ...legacyBody, offer_format: 'bubble' },
-    ],
+    [{ visitMode: 'shopper@example.com', offerFormat: 'bubble' }, legacyBody],
   ])('omits each invalid field of %j', (fields, expected) => {
     expect(buildBackInStockRequest({ ...base, ...fields })).toStrictEqual(
       expected,

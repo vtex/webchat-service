@@ -536,7 +536,7 @@ export class BackInStockError extends Error {
 
 export type VisitMode = 'with_shopping_assistant' | 'without_shopping_assistant'
 
-export type OfferFormat = 'bubble' | 'pill'
+export type OfferFormat = 'pill'
 
 export type StorefrontEventName =
   | 'back_in_stock_offer_shown'
